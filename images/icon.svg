@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <g fill="none" stroke="url(#c)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- signal leaving the adapter through the mains wiring -->
+    <path d="M118 200 A80 80 0 0 0 118 312"/>
+    <path d="M78 160 A136 136 0 0 0 78 352"/>
+    <path d="M394 200 A80 80 0 0 1 394 312"/>
+    <path d="M434 160 A136 136 0 0 1 434 352"/>
+    <!-- adapter body -->
+    <rect x="160" y="72" width="192" height="368" rx="40" fill="#13233B"/>
+  </g>
+  <!-- pass-through outlet -->
+  <rect x="192" y="106" width="128" height="128" rx="36" fill="url(#c)"/>
+  <g fill="#0F172A">
+    <rect x="224" y="138" width="14" height="38" rx="5"/>
+    <rect x="274" y="138" width="14" height="38" rx="5"/>
+    <path d="M242 214 v-10 a14 14 0 0 1 28 0 v10 z"/>
+  </g>
+  <!-- status LEDs -->
+  <circle cx="220" cy="276" r="10" fill="#22C55E"/>
+  <circle cx="256" cy="276" r="10" fill="#22C55E"/>
+  <circle cx="292" cy="276" r="10" fill="#38BDF8"/>
+  <!-- Ethernet port -->
+  <path d="M204 400 V338 H228 V318 H284 V338 H308 V400 Z" fill="#0F172A" stroke="url(#c)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M230 400 V378 M247 400 V378 M265 400 V378 M282 400 V378" stroke="#FACC15" stroke-width="8"/>
+</svg>

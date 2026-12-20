@@ -1,0 +1,13 @@
+{
+  "domain": "tplink_powerline_ctp",
+  "name": "TP-Link Powerline (HomePlug AV)",
+  "codeowners": ["@charlieporth1"],
+  "config_flow": true,
+  "documentation": "https://github.com/charlieporth1/ha-tp-link-powerline",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/charlieporth1/ha-tp-link-powerline/issues",
+  "loggers": ["custom_components.tplink_powerline_ctp"],
+  "requirements": [],
+  "version": "1.2.0"
+}

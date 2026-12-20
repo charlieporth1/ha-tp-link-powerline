@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# local notes, not published
+AI-Prompt.txt

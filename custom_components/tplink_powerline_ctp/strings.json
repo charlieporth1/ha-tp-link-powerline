@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TP-Link Powerline",
+        "description": "Choose the host network interface (physical NIC, VLAN trunk or VLAN sub-interface) that shares a layer-2 segment with at least one powerline adapter. Home Assistant needs raw socket access (CAP_NET_RAW, host networking).",
+        "data": {
+          "interface": "Network interface",
+          "vlans": "VLANs",
+          "scan_interval": "Polling interval",
+          "timeout": "Reply timeout",
+          "force": "Add even if no adapters answer right now"
+        },
+        "data_description": {
+          "vlans": "Leave empty for an access port or VLAN sub-interface. On a trunk, enter VLAN IDs such as `5, 10-20` (add `untagged` for the native VLAN), or `auto` to scan every VLAN once and keep the ones where adapters answer."
+        }
+      }
+    },
+    "error": {
+      "no_adapters": "No powerline adapters answered on this interface. Check that the adapter's Ethernet side is on this VLAN, or tick \"Add even if no adapters answer\".",
+      "no_adapters_trunk": "No powerline adapters answered on any VLAN of this interface. Check that the switch trunk to this host allows the adapters' VLAN. To add the integration anyway, enter the VLAN ID instead of `auto`.",
+      "invalid_vlans": "Enter VLAN IDs from 1 to 4094 such as `5, 10-20`, `untagged`, or `auto`.",
+      "permission": "Home Assistant is not allowed to open raw sockets (needs CAP_NET_RAW / host networking). {error}",
+      "cannot_open": "Could not open the interface: {error}"
+    },
+    "abort": {
+      "already_configured": "This interface is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TP-Link Powerline options",
+        "data": {
+          "vlans": "VLANs",
+          "scan_interval": "Polling interval",
+          "timeout": "Reply timeout"
+        },
+        "data_description": {
+          "vlans": "Leave empty for an access port or VLAN sub-interface. On a trunk, enter VLAN IDs such as `5, 10-20` (add `untagged` for the native VLAN), or `auto` to scan every VLAN once and keep the ones where adapters answer."
+        }
+      }
+    },
+    "error": {
+      "no_adapters_trunk": "No powerline adapters answered on any VLAN of this interface. Check that the switch trunk to this host allows the adapters' VLAN. To add the integration anyway, enter the VLAN ID instead of `auto`.",
+      "invalid_vlans": "Enter VLAN IDs from 1 to 4094 such as `5, 10-20`, `untagged`, or `auto`.",
+      "cannot_open": "Could not open the interface: {error}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": { "name": "Powerline connected" }
+    },
+    "sensor": {
+      "tx_rate": { "name": "Average TX rate" },
+      "rx_rate": { "name": "Average RX rate" },
+      "peers": { "name": "Connected peers" },
+      "role": {
+        "name": "Network role",
+        "state": {
+          "cco": "Central coordinator",
+          "sta": "Station",
+          "backup_cco": "Backup coordinator",
+          "pco": "Proxy coordinator",
+          "unassociated_sta": "Unassociated station",
+          "unassociated_cco": "Unassociated coordinator"
+        }
+      },
+      "last_restart": { "name": "Last restart" },
+      "max_phy_rate": { "name": "Maximum PHY rate" },
+      "network_id": { "name": "Network ID" },
+      "tei": { "name": "Terminal equipment ID" },
+      "cco": { "name": "Coordinator MAC" },
+      "link": {
+        "name": "Reached via",
+        "state": {
+          "ethernet": "Ethernet",
+          "powerline": "Powerline",
+          "sdr": "SDR",
+          "unknown": "Unknown"
+        }
+      },
+      "peer_tx": { "name": "TX rate to {peer}" },
+      "peer_rx": { "name": "RX rate from {peer}" }
+    },
+    "text": {
+      "adapter_name": { "name": "Adapter name" }
+    }
+  }
+}
